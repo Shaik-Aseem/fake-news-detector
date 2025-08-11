@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fake News Detector</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #f0f0f0;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+    .container {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 30px 40px;
+      border-radius: 15px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+      max-width: 700px;
+      width: 90%;
+      text-align: center;
+    }
+    h1 {
+      margin-bottom: 20px;
+      font-size: 2.8rem;
+      text-shadow: 1px 1px 5px #000000aa;
+    }
+    textarea {
+      width: 100%;
+      height: 150px;
+      border-radius: 10px;
+      border: none;
+      padding: 15px;
+      font-size: 1rem;
+      resize: vertical;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    input[type="submit"] {
+      margin-top: 20px;
+      padding: 12px 30px;
+      font-size: 1.1rem;
+      border-radius: 50px;
+      border: none;
+      background: #ff6f61;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 10px #ff6f61aa;
+      transition: background-color 0.3s ease;
+    }
+    input[type="submit"]:hover {
+      background: #ff3b2e;
+      box-shadow: 0 6px 14px #ff3b2ecc;
+    }
+    .result {
+      margin-top: 30px;
+      padding: 20px;
+      border-radius: 12px;
+      font-size: 1.5rem;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+      display: inline-block;
+      min-width: 220px;
+    }
+    .fake {
+      background-color: #ff4c4c;
+      color: white;
+      text-shadow: 0 0 6px #aa0000;
+    }
+    .real {
+      background-color: #4caf50;
+      color: white;
+      text-shadow: 0 0 6px #007700;
+    }
+    p.probability {
+      margin-top: 10px;
+      font-size: 1.1rem;
+      font-weight: normal;
+      color: #ddd;
+    }
+    footer {
+      margin-top: 40px;
+      font-size: 0.9rem;
+      color: #bbb;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Fake News Detector</h1>
+    <form method="POST">
+      <textarea name="news_text" placeholder="Paste your news text here..." required></textarea><br />
+      <input type="submit" value="Check News" />
+    </form>
+
+    {% if prediction %}
+      <div class="result {% if prediction == 'FAKE' %}fake{% else %}real{% endif %}">
+        Prediction: {{ prediction }}
+      </div>
+      <p class="probability">Probability of being FAKE: {{ probability }}</p>
+    {% endif %}
+  </div>
+
+  <footer>
+    &copy; 2025 Your Name — Fake News Detector Project
+  </footer>
+</body>
+</html>
